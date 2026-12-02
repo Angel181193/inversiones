@@ -70,18 +70,31 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # -----------------------------------------------------------------------------
-# 2. BARRA LATERAL (CONEXIÓN AIRTABLE)
+# 2. CONEXIÓN AIRTABLE (AUTOMÁTICA CON SECRETS)
 # -----------------------------------------------------------------------------
-with st.sidebar:
-    st.header("⚙️ Configuración")
-    AIRTABLE_TOKEN = st.text_input("Airtable Access Token", type="password")
-    BASE_ID = st.text_input("Base ID", value="appbIyul1xnxLGRzQ")
-    TABLE_NAME = st.text_input("Table ID / Name", value="tblYgpRRf4Aizis7X")
+def get_secret(key, default=""):
+    try:
+        return st.secrets[key]
+    except Exception:
+        return default
 
-    st.markdown("---")
+AIRTABLE_TOKEN = get_secret("patqTt1u8aKBkDaG9.d71763d45b0e9a0ceeaf39166fbe59f0f297a576c0eba40a293ae7807e6074d6", "")
+BASE_ID = get_secret("BASE_ID", "appbIyul1xnxLGRzQ")
+TABLE_NAME = get_secret("TABLE_NAME", "tblYgpRRf4Aizis7X")
+
+with st.sidebar:
+    st.header("⚙️ Control")
+    if not AIRTABLE_TOKEN:
+        AIRTABLE_TOKEN = st.text_input("Airtable Access Token", type="password")
+        BASE_ID = st.text_input("Base ID", value=BASE_ID)
+        TABLE_NAME = st.text_input("Table ID / Name", value=TABLE_NAME)
+        st.markdown("---")
+    else:
+        st.success("🔒 Conectado con Secrets")
+
     if st.button("🔄 Recargar datos desde Airtable", use_container_width=True):
         st.cache_data.clear()
-
+        st.rerun()
 # -----------------------------------------------------------------------------
 # 3. EXTRACCIÓN Y LIMPIEZA ROBUSTA DE DATOS
 # -----------------------------------------------------------------------------
