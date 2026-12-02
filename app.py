@@ -95,6 +95,8 @@ with st.sidebar:
     if st.button("🔄 Recargar datos desde Airtable", use_container_width=True):
         st.cache_data.clear()
         st.rerun()
+
+st.write("Claves detectadas:", list(st.secrets.keys()))
 # -----------------------------------------------------------------------------
 # 3. EXTRACCIÓN Y LIMPIEZA ROBUSTA DE DATOS
 # -----------------------------------------------------------------------------
