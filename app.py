@@ -219,7 +219,7 @@ def find_col(df_cols, must_contain, exclude=None):
             return col
     return None
 
-@st.cache_data(ttl=120)
+@st.cache_data
 def load_airtable_records(token, base, table):
     if not token:
         return pd.DataFrame()
