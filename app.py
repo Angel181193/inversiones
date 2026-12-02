@@ -39,7 +39,7 @@ st.markdown("""
         background-color: #ffffff;
     }
     .block-container {
-        padding-top: 2rem;
+        padding-top: 4rem !important;
         padding-bottom: 3rem;
         max-width: 1440px;
     }
