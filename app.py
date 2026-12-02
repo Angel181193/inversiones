@@ -68,35 +68,31 @@ st.markdown("""
     }
 </style>
 """, unsafe_allow_html=True)
-
 # -----------------------------------------------------------------------------
 # 2. CONEXIÓN AIRTABLE (AUTOMÁTICA CON SECRETS)
 # -----------------------------------------------------------------------------
-def get_secret(key, default=""):
-    try:
-        return st.secrets[key]
-    except Exception:
-        return default
-
-AIRTABLE_TOKEN = get_secret("patqTt1u8aKBkDaG9.d71763d45b0e9a0ceeaf39166fbe59f0f297a576c0eba40a293ae7807e6074d6", "")
-BASE_ID = get_secret("BASE_ID", "appbIyul1xnxLGRzQ")
-TABLE_NAME = get_secret("TABLE_NAME", "tblYgpRRf4Aizis7X")
+try:
+    AIRTABLE_TOKEN = str(st.secrets["AIRTABLE_TOKEN"]).strip()
+    BASE_ID = str(st.secrets.get("BASE_ID", "appbIyul1xnxLGRzQ")).strip()
+    TABLE_NAME = str(st.secrets.get("TABLE_NAME", "tblYgpRRf4Aizis7X")).strip()
+except Exception:
+    AIRTABLE_TOKEN = "patqTt1u8aKBkDaG9.d71763d45b0e9a0ceeaf39166fbe59f0f297a576c0eba40a293ae7807e6074d6"
+    BASE_ID = "appbIyul1xnxLGRzQ"
+    TABLE_NAME = "tblYgpRRf4Aizis7X"
 
 with st.sidebar:
     st.header("⚙️ Control")
-    if not AIRTABLE_TOKEN:
-        AIRTABLE_TOKEN = st.text_input("Airtable Access Token", type="password")
-        BASE_ID = st.text_input("Base ID", value=BASE_ID)
-        TABLE_NAME = st.text_input("Table ID / Name", value=TABLE_NAME)
-        st.markdown("---")
+    if AIRTABLE_TOKEN:
+        st.success("🔒 Conectado automáticamente")
     else:
-        st.success("🔒 Conectado con Secrets")
+        AIRTABLE_TOKEN = st.text_input("Airtable Access Token", type="password").strip()
+        BASE_ID = st.text_input("Base ID", value=BASE_ID).strip()
+        TABLE_NAME = st.text_input("Table ID / Name", value=TABLE_NAME).strip()
+        st.markdown("---")
 
     if st.button("🔄 Recargar datos desde Airtable", use_container_width=True):
         st.cache_data.clear()
         st.rerun()
-
-st.write("Claves detectadas:", list(st.secrets.keys()))
 # -----------------------------------------------------------------------------
 # 3. EXTRACCIÓN Y LIMPIEZA ROBUSTA DE DATOS
 # -----------------------------------------------------------------------------
